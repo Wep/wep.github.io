@@ -1,0 +1,3076 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GUIAS - Painel Interno</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary-color: #cc0000;
+        --primary-hover: #aa0000;
+        --bg-color: #f8f9fa;
+        --card-bg: #ffffff;
+        --sidebar-bg: #ffffff;
+        --text-color: #333333;
+        --text-secondary: #666666;
+        --text-light: #999999;
+        --border-color: #eaeaea;
+        --hover-bg: #fff0f0;
+        --badge-bg: #fff0f0;
+        --input-bg: #f0f0f0;
+        --shadow: rgba(0, 0, 0, 0.04);
+        --sidebar-width: 240px;
+        --root-font-size: 16px;
+        --nav-font-size: 14px;
+      }
+
+      body.dark-mode {
+        --bg-color: #121212;
+        --card-bg: #1e1e1e;
+        --sidebar-bg: #1e1e1e;
+        --text-color: #e0e0e0;
+        --text-secondary: #aaaaaa;
+        --text-light: #777777;
+        --border-color: #333333;
+        --hover-bg: #2d1212;
+        --badge-bg: #3a1a1a;
+        --input-bg: #2a2a2a;
+        --shadow: rgba(0, 0, 0, 0.2);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        transition:
+          background-color 0.25s ease,
+          color 0.25s ease,
+          border-color 0.25s ease;
+      }
+
+      html {
+        font-size: var(--root-font-size);
+      }
+
+      body {
+        min-height: 100vh;
+        background: var(--bg-color);
+        color: var(--text-color);
+        display: flex;
+        flex-direction: column;
+      }
+
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 64px;
+        background: var(--sidebar-bg);
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 24px;
+        z-index: 100;
+      }
+
+      .logo-area {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+        color: var(--text-color);
+      }
+
+      .logo-area i {
+        color: var(--primary-color);
+        font-size: 1.25rem;
+      }
+
+      .top-nav {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .top-nav a {
+        font-size: var(--nav-font-size);
+        color: var(--text-secondary);
+        text-decoration: none;
+        padding: 8px 0;
+        border-bottom: 2px solid transparent;
+        cursor: pointer;
+      }
+
+      .top-nav a.active {
+        color: var(--primary-color);
+        border-bottom-color: var(--primary-color);
+      }
+
+      .user-area {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+      }
+
+      .theme-toggle {
+        cursor: pointer;
+        font-size: 1.1rem;
+        color: var(--text-secondary);
+      }
+
+      .theme-toggle:hover {
+        color: var(--primary-color);
+      }
+
+      .user-profile {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: var(--input-bg);
+        border-radius: 24px;
+        padding: 8px 12px;
+      }
+
+      .user-profile p {
+        font-size: 0.85rem;
+        font-weight: 700;
+        margin-bottom: 4px;
+        color: var(--text-color);
+      }
+
+      .status-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+      }
+
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 8px;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 700;
+      }
+
+      .status-pill.online {
+        background: #daf7dc;
+        color: #1c7b1c;
+      }
+
+      .status-pill.offline {
+        background: #f4d6d6;
+        color: #a11f1f;
+      }
+
+      .profile-panel {
+        position: absolute;
+        top: 72px;
+        right: 24px;
+        width: 280px;
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        border-radius: 18px;
+        padding: 18px;
+        z-index: 200;
+        display: none;
+      }
+
+      .profile-panel.active {
+        display: block;
+      }
+
+      .profile-panel label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--text-color);
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+
+      .profile-panel input,
+      .profile-panel select {
+        width: 100%;
+        border: 1px solid var(--border-color);
+        background: var(--input-bg);
+        color: var(--text-color);
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin-bottom: 14px;
+      }
+
+      .profile-action-button {
+        width: 100%;
+        background: var(--primary-color);
+        color: #fff;
+        border: none;
+        border-radius: 12px;
+        padding: 12px;
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      .profile-action-button:hover {
+        background: var(--primary-hover);
+      }
+
+      .main-container {
+        display: flex;
+        flex: 1;
+        margin-top: 64px;
+        min-height: calc(100vh - 64px);
+        overflow: hidden;
+      }
+
+      sidebar {
+        width: var(--sidebar-width);
+        min-width: 220px;
+        background: var(--sidebar-bg);
+        border-right: 1px solid var(--border-color);
+        padding: 24px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        overflow-y: auto;
+      }
+
+      .menu-section-title {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        color: var(--text-light);
+        letter-spacing: 0.08em;
+        margin-bottom: 10px;
+      }
+
+      .nav-list {
+        list-style: none;
+        display: grid;
+        gap: 8px;
+      }
+
+      .nav-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        background: transparent;
+        border-radius: 10px;
+        padding: 12px 14px;
+        color: var(--text-secondary);
+        cursor: pointer;
+        font-size: var(--nav-font-size);
+        transition:
+          background-color 0.2s ease,
+          color 0.2s ease;
+      }
+
+      .nav-item:hover,
+      .nav-item.active {
+        background: var(--hover-bg);
+        color: var(--primary-color);
+        font-weight: 600;
+      }
+
+      .nav-item i {
+        min-width: 18px;
+        text-align: center;
+      }
+
+      .badge {
+        background: var(--badge-bg);
+        color: var(--primary-color);
+        border-radius: 999px;
+        padding: 3px 8px;
+        font-size: 0.72rem;
+        font-weight: 700;
+      }
+
+      .help-card,
+      .widget-box,
+      .main-content {
+        background: var(--card-bg);
+        border-radius: 16px;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 10px 30px var(--shadow);
+      }
+
+      .help-card {
+        padding: 18px;
+        text-align: center;
+      }
+
+      .help-card p {
+        font-size: 0.88rem;
+        color: var(--text-secondary);
+        margin: 14px 0;
+        line-height: 1.5;
+      }
+
+      .btn-help,
+      .btn-small,
+      .btn-save,
+      .btn-config-toggle,
+      .btn-action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border: none;
+        border-radius: 10px;
+        padding: 10px 14px;
+        color: #fff;
+        background: var(--primary-color);
+        cursor: pointer;
+        transition: background 0.2s ease;
+        font-weight: 700;
+      }
+
+      .btn-help:hover,
+      .btn-small:hover,
+      .btn-save:hover,
+      .btn-config-toggle:hover,
+      .btn-action:hover {
+        background: var(--primary-hover);
+      }
+
+      .btn-help:disabled,
+      .btn-action:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .content-wrapper {
+        flex: 1;
+        display: flex;
+        gap: 20px;
+        padding: 24px;
+        overflow: hidden;
+        width: 100%;
+        max-width: 1440px;
+        margin: 0 auto;
+      }
+
+      .main-content {
+        flex: 2.2;
+        overflow-y: auto;
+        min-height: calc(100vh - 112px);
+        padding: 0;
+      }
+
+      .widgets-column {
+        flex: 1;
+        max-width: 380px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        overflow-y: auto;
+      }
+
+      .widget-box {
+        padding: 20px;
+      }
+
+      .widget-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 16px;
+        font-size: 1rem;
+        color: var(--text-color);
+        font-weight: 700;
+      }
+
+      .page-panel {
+        padding: 28px;
+      }
+
+      .page-header {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        align-items: flex-start;
+        padding: 32px 32px 24px;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .title-area {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+      }
+
+      .title-area i {
+        font-size: 2rem;
+        color: var(--primary-color);
+      }
+
+      .title-area h2 {
+        font-size: 1.75rem;
+        margin-bottom: 6px;
+        color: var(--text-color);
+      }
+
+      .title-area p {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+        line-height: 1.5;
+      }
+
+      .permission-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 10px;
+        padding: 6px 10px;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--primary-color);
+        background: var(--badge-bg);
+      }
+
+      .view-content {
+        display: none;
+      }
+
+      .view-content.active {
+        display: block;
+      }
+
+      .view-inicio-container {
+        background-color: #142823;
+        border: 10px solid #5c3a21;
+        border-radius: 16px;
+        padding: 24px;
+        color: #fff;
+        min-height: auto;
+        box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.6);
+      }
+
+      .guias-chalk-banner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        background: #cc1111;
+        border: 2px solid #ff4444;
+        border-radius: 16px;
+        padding: 18px;
+        margin-bottom: 24px;
+      }
+
+      .guias-banner-side {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 56px;
+      }
+
+      .pixel-shield {
+        width: 52px;
+        height: 52px;
+        background: #d4a373;
+        clip-path: polygon(
+          50% 0%,
+          100% 25%,
+          100% 75%,
+          50% 100%,
+          0% 75%,
+          0% 25%
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid #fff;
+      }
+
+      .pixel-shield i {
+        color: #fff;
+        font-size: 1.2rem;
+      }
+
+      .guias-banner-center {
+        text-align: center;
+        flex: 1;
+      }
+
+      .guias-banner-center h1 {
+        font-size: 2.4rem;
+        margin-bottom: 4px;
+        letter-spacing: 2px;
+        text-shadow: 2px 2px 0px #440000;
+      }
+
+      .guias-banner-center p {
+        font-size: 1rem;
+        font-weight: 700;
+        opacity: 0.95;
+      }
+
+      .banner-image {
+        width: 100%;
+        max-height: 240px;
+        object-fit: cover;
+        border-radius: 16px;
+        margin-top: 16px;
+      }
+
+      .chalk-grid {
+        display: grid;
+        gap: 20px;
+        grid-template-columns: 2fr 1fr;
+      }
+
+      .chalk-section-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #fff;
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+        padding-bottom: 10px;
+        margin-bottom: 16px;
+        font-weight: 700;
+      }
+
+      .chalk-news-card,
+      .diario-box {
+        background: #1a1a1a;
+        border: 1px solid #333;
+        border-radius: 16px;
+        padding: 18px;
+        color: #fff;
+      }
+
+      .chalk-badge {
+        display: inline-flex;
+        padding: 6px 10px;
+        margin-bottom: 12px;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        background: #fff;
+        color: #000;
+      }
+
+      .chalk-news-card h3,
+      .diario-box h3 {
+        margin-bottom: 8px;
+        font-size: 1.05rem;
+      }
+
+      .chalk-news-card p,
+      .diario-box p {
+        color: #ccc;
+        line-height: 1.6;
+        font-size: 0.95rem;
+        margin-bottom: 12px;
+      }
+
+      .chalk-news-meta {
+        color: #aaa;
+        font-size: 0.85rem;
+      }
+
+      .btn-consultar,
+      .btn-form {
+        width: 100%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: #cc1111;
+        color: #fff;
+        border: none;
+        border-radius: 12px;
+        padding: 12px 14px;
+        cursor: pointer;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .btn-consultar:hover,
+      .btn-form:hover {
+        background: #aa0000;
+      }
+
+      .cronograma-row {
+        border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+        padding: 12px 0;
+        color: #ddd;
+        font-size: 0.95rem;
+      }
+
+      .chalk-slogan {
+        margin-top: 24px;
+        text-align: center;
+        font-size: 2rem;
+        font-weight: 900;
+        color: rgba(255, 255, 255, 0.95);
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        font-family: "Comic Sans MS", cursive, sans-serif;
+      }
+
+      .regramento-section {
+        margin-bottom: 24px;
+      }
+
+      .regramento-section h3 {
+        font-size: 1.05rem;
+        margin-bottom: 10px;
+        color: var(--text-color);
+      }
+
+      .regramento-section p,
+      .regramento-section li {
+        font-size: 0.95rem;
+        color: var(--text-secondary);
+        line-height: 1.7;
+      }
+
+      .regramento-section ul {
+        list-style: disc inside;
+        margin-top: 10px;
+      }
+
+      .link-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        background: var(--bg-color);
+        color: var(--text-color);
+        padding: 14px 16px;
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        text-decoration: none;
+        transition:
+          background-color 0.2s ease,
+          border-color 0.2s ease;
+      }
+
+      .link-card:hover {
+        background: var(--hover-bg);
+        border-color: var(--primary-color);
+      }
+
+      .link-card-info {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .users-table {
+        display: grid;
+        gap: 14px;
+        margin-top: 18px;
+      }
+
+      .user-row {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        align-items: center;
+        gap: 12px;
+        padding: 16px;
+        background: var(--bg-color);
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+      }
+
+      .user-row strong {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--text-color);
+      }
+
+      .user-row span {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+      }
+
+      .user-role-select {
+        width: 140px;
+        padding: 8px 10px;
+        border-radius: 10px;
+        border: 1px solid var(--border-color);
+        background: var(--card-bg);
+        color: var(--text-color);
+      }
+
+      .user-management-panel {
+        margin-top: 10px;
+      }
+
+      .user-management-header {
+        margin-bottom: 12px;
+      }
+
+      .user-management-note {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+      }
+
+      .hall-card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 16px;
+        margin-top: 18px;
+      }
+
+      .hall-card {
+        background: var(--bg-color);
+        border: 1px solid var(--border-color);
+        border-radius: 18px;
+        padding: 20px;
+        transition: transform 0.2s ease, border-color 0.2s ease;
+      }
+
+      .hall-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--primary-color);
+      }
+
+      .hall-card .editable-field {
+        outline: 2px dashed rgba(204, 0, 0, 0.35);
+        border-radius: 8px;
+        padding: 4px 6px;
+      }
+
+      .hall-card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .hall-card-header i {
+        font-size: 1.6rem;
+        color: var(--primary-color);
+        min-width: 32px;
+        text-align: center;
+      }
+
+      .hall-card-title {
+        font-size: 1rem;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+
+      .hall-card-subtitle {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+      }
+
+      .hall-card-list {
+        margin-top: 14px;
+        list-style: none;
+        padding: 0;
+      }
+
+      .hall-card-list li {
+        margin-bottom: 10px;
+        font-size: 0.92rem;
+        line-height: 1.5;
+      }
+
+      .hall-card-tag {
+        display: inline-block;
+        margin-right: 8px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(204, 0, 0, 0.1);
+        color: var(--primary-color);
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .link-card-info i {
+        font-size: 1.25rem;
+        color: var(--text-secondary);
+        min-width: 28px;
+        text-align: center;
+      }
+
+      .link-card-info div p {
+        font-size: 1rem;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+
+      .link-card-info div span {
+        font-size: 0.82rem;
+        color: var(--text-light);
+      }
+
+      .arrow-icon {
+        color: var(--text-light);
+        font-size: 0.95rem;
+      }
+
+      .feedback-box {
+        background: var(--bg-color);
+        border-left: 4px solid var(--primary-color);
+        padding: 18px;
+        margin-bottom: 18px;
+      }
+
+      .feedback-box h4 {
+        margin-bottom: 10px;
+      }
+
+      .feedback-template-preview {
+        margin-bottom: 10px;
+        padding: 12px;
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        color: var(--text-secondary);
+        white-space: pre-wrap;
+        min-height: 80px;
+      }
+
+      .feedback-box input,
+      .feedback-box textarea,
+      .link-card input,
+      .link-card textarea,
+      .feedback-form-row input,
+      .feedback-form-row textarea,
+      input,
+      textarea,
+      select {
+        width: 100%;
+        background: var(--input-bg);
+        border: 1px solid var(--border-color);
+        color: var(--text-color);
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin-top: 6px;
+        margin-bottom: 12px;
+      }
+
+      .feedback-box textarea,
+      .feedback-form-row textarea,
+      .link-card textarea {
+        resize: vertical;
+      }
+
+      .feedback-code-block {
+        font-family: monospace;
+        font-size: 0.9rem;
+        background: var(--card-bg);
+        color: var(--text-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        padding: 14px;
+        white-space: pre-wrap;
+        line-height: 1.5;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .config-panel {
+        display: grid;
+        gap: 16px;
+      }
+
+      .config-panel label {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 700;
+        margin-bottom: 6px;
+        color: var(--text-color);
+      }
+
+      .config-panel input[type="text"],
+      .config-panel input[type="url"],
+      .config-panel textarea,
+      .config-panel select {
+        width: 100%;
+        border: 1px solid var(--border-color);
+        background: var(--input-bg);
+        color: var(--text-color);
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-size: 0.95rem;
+      }
+
+      .config-panel textarea {
+        min-height: 100px;
+        resize: vertical;
+      }
+
+      .config-panel fieldset {
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        padding: 16px;
+      }
+
+      .config-panel legend {
+        font-weight: 700;
+        color: var(--text-color);
+        padding: 0 8px;
+      }
+
+      .config-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .config-row.full {
+        grid-template-columns: 1fr;
+      }
+
+      .checkbox-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .flex-row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: var(--input-bg);
+        color: var(--text-secondary);
+        font-size: 0.85rem;
+      }
+
+      .status-pill strong {
+        color: var(--text-color);
+      }
+
+      .role-order-collapsible {
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        overflow: hidden;
+        margin-top: 20px;
+        background: var(--card-bg);
+      }
+
+      .role-order-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 16px;
+        cursor: pointer;
+        user-select: none;
+        background: var(--card-bg);
+        transition: background 0.2s ease;
+      }
+
+      .role-order-header:hover {
+        background: var(--input-bg);
+      }
+
+      .role-order-header-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+        color: var(--text-color);
+      }
+
+      .role-order-toggle {
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary-color);
+        font-size: 18px;
+        transition: transform 0.2s ease;
+      }
+
+      .role-order-toggle.open {
+        transform: rotate(180deg);
+      }
+
+      .role-order-content {
+        display: none;
+        padding: 16px;
+        border-top: 1px solid var(--border-color);
+        background: var(--bg-color);
+      }
+
+      .role-order-content.open {
+        display: grid;
+        gap: 12px;
+      }
+
+      .role-order-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 12px;
+        background: var(--card-bg);
+        border-radius: 8px;
+        border: 1px solid var(--border-color);
+      }
+
+      .role-order-item-label {
+        font-weight: 500;
+        color: var(--text-color);
+        flex: 1;
+      }
+
+      .role-order-item-buttons {
+        display: flex;
+        gap: 6px;
+      }
+
+      .role-order-item-buttons button {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border: 1px solid var(--primary-color);
+        background: var(--primary-color);
+        color: white;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 14px;
+        transition: all 0.2s ease;
+      }
+
+      .role-order-item-buttons button:hover {
+        background: var(--primary-color-dark);
+        border-color: var(--primary-color-dark);
+      }
+
+      .role-order-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .role-order-actions button {
+        flex: 1;
+        padding: 10px 16px;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .role-order-actions .btn-edit {
+        background: var(--primary-color);
+        color: white;
+      }
+
+      .role-order-actions .btn-edit:hover {
+        background: var(--primary-color-dark);
+      }
+
+      .role-order-actions .btn-save {
+        background: #4caf50;
+        color: white;
+      }
+
+      .role-order-actions .btn-save:hover {
+        background: #45a049;
+      }
+
+      .transparency-collapsible {
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        overflow: hidden;
+        margin-top: 20px;
+        background: var(--card-bg);
+      }
+
+      .transparency-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 16px;
+        cursor: pointer;
+        user-select: none;
+        background: var(--card-bg);
+        transition: background 0.2s ease;
+      }
+
+      .transparency-header:hover {
+        background: var(--input-bg);
+      }
+
+      .transparency-header-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+        color: var(--text-color);
+      }
+
+      .transparency-toggle {
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary-color);
+        font-size: 18px;
+        transition: transform 0.2s ease;
+      }
+
+      .transparency-toggle.open {
+        transform: rotate(180deg);
+      }
+
+      .transparency-content {
+        display: none;
+        padding: 16px;
+        border-top: 1px solid var(--border-color);
+        background: var(--bg-color);
+      }
+
+      .transparency-content.open {
+        display: block;
+      }
+
+      .transparency-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .transparency-entry {
+        padding: 10px 12px;
+        background: var(--card-bg);
+        border-radius: 8px;
+        border-left: 3px solid var(--primary-color);
+      }
+
+      .transparency-entry span {
+        display: block;
+        font-size: 0.75rem;
+        color: var(--text-secondary);
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+
+      .transparency-entry p {
+        margin: 0;
+        color: var(--text-color);
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 1240px) {
+        .content-wrapper {
+          flex-direction: column;
+        }
+
+        sidebar {
+          position: sticky;
+          top: 64px;
+          height: calc(100vh - 64px);
+        }
+      }
+
+      @media (max-width: 900px) {
+        header {
+          flex-wrap: wrap;
+          height: auto;
+          padding: 16px;
+        }
+
+        .top-nav {
+          width: 100%;
+          justify-content: flex-start;
+        }
+
+        .main-container {
+          flex-direction: column;
+        }
+
+        sidebar {
+          width: 100%;
+          min-width: auto;
+          border-right: none;
+          border-bottom: 1px solid var(--border-color);
+        }
+
+        .widgets-column {
+          max-width: 100%;
+        }
+
+        .content-wrapper {
+          gap: 14px;
+          padding: 16px;
+        }
+
+        .view-inicio-container,
+        .page-panel,
+        .widget-box,
+        .help-card {
+          border-radius: 14px;
+          padding: 18px;
+        }
+
+        .guias-chalk-banner {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .chalk-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo-area" onclick="navigateTo('inicio')">
+        <i id="header-icon" class="fa-solid fa-book-open"></i>
+        <span id="site-name">GUIAS</span>
+      </div>
+      <nav class="top-nav" id="top-nav-menu"></nav>
+      <div class="user-area">
+        <div class="theme-toggle" onclick="toggleTheme()" title="Alternar modo">
+          <i id="theme-icon" class="fa-regular fa-moon"></i>
+        </div>
+        <div class="user-profile" onclick="toggleProfilePanel()">
+          <div>
+            <p id="user-name">Seu Nome</p>
+            <div class="status-row">
+              <span id="user-role-label">Líder</span>
+              <span id="user-status" class="status-pill online"
+                ><i class="fa-solid fa-circle"></i> Online</span
+              >
+            </div>
+          </div>
+          <i class="fa-solid fa-circle-user" style="font-size: 1.6rem;
+            color: var(--text-secondary)"></i>
+          <i class="fa-solid fa-caret-down" style="color: var(--text-secondary);
+            font-size: 1rem;"></i>
+        </div>
+        <div id="profile-panel" class="profile-panel">
+          <label for="profile-name-input">Nome do perfil</label>
+          <input id="profile-name-input" type="text" placeholder="Seu nome" />
+          <label for="profile-role-input">Cargo</label>
+          <select id="profile-role-input">
+            <option value="Líder">Líder</option>
+            <option value="Vice-Líder">Vice-Líder</option>
+            <option value="Auxiliar">Auxiliar</option>
+            <option value="Fiscal">Fiscal</option>
+            <option value="Membro">Membro</option>
+          </select>
+          <button class="profile-action-button" onclick="saveProfile()">Salvar perfil</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-container">
+      <sidebar>
+        <div>
+          <p class="menu-section-title">Categorias</p>
+          <ul class="nav-list" id="sidebar-menu"></ul>
+        </div>
+        <div class="help-card">
+          <i
+            class="fa-regular fa-circle-question"
+            style="font-size: 24px; color: var(--primary-color)"
+          ></i>
+          <p>
+            <strong>Precisa de ajuda?</strong><br />Use a configuração para
+            liberar acesso ou editar conteúdo.
+          </p>
+          <button class="btn-help" id="help-request">Abrir Solicitação</button>
+        </div>
+      </sidebar>
+
+      <div class="content-wrapper">
+        <div class="main-content">
+          <div id="view-inicio" class="view-content active">
+            <div class="view-inicio-container">
+              <div class="guias-chalk-banner">
+                <div class="guias-banner-side">
+                  <div class="pixel-shield">
+                    <i id="banner-icon-left" class="fa-solid fa-star"></i>
+                  </div>
+                </div>
+                <div class="guias-banner-center">
+                  <h1 id="banner-title">GUIAS</h1>
+                  <p id="banner-subtitle">Seja bem-vindo aos Guias</p>
+                </div>
+                <div class="guias-banner-side">
+                  <div class="pixel-shield">
+                    <i id="banner-icon-right" class="fa-solid fa-star"></i>
+                  </div>
+                </div>
+              </div>
+              <img id="banner-image" class="banner-image hidden" alt="Banner" />
+              <div class="chalk-grid">
+                <div class="chalk-left">
+                  <div class="chalk-section-title">
+                    <i class="fa-regular fa-newspaper"></i> Últimas Publicações
+                  </div>
+                  <div class="chalk-news-card">
+                    <span class="chalk-badge">Informativo</span>
+                    <h3 id="publication-title">Hall de Líderes</h3>
+                    <p id="publication-text">
+                      O líder compartilha sua experiência e dá dicas para
+                      aqueles que desejam fazer parte da equipe de Guias.
+                    </p>
+                    <div class="chalk-news-meta">
+                      <i class="fa-regular fa-calendar"></i> 08/04/2026 |
+                      Atualizado
+                  
+                    </div>
+                  </div>
+                </div>
+                <div class="chalk-right">
+                  <div class="chalk-section-title">
+                    <i class="fa-solid fa-gavel"></i> Diário Oficial dos Guias
+                  </div>
+                  <div class="diario-box">
+                    <p id="diario-text">
+                      Acesse as últimas decisões, portarias e nomeações oficiais
+                      dos Guias.
+                    </p>
+                    <button class="btn-consultar" id="btn-diario">
+                      <i class="fa-solid fa-magnifying-glass"></i> Consultar
+                      Edições
+                    </button>
+                  </div>
+                  <div class="chalk-section-title" style="margin-top: 20px">
+                    <i class="fa-regular fa-calendar-days"></i> Cronograma de
+                    Atividades
+                  </div>
+                  <div class="cronograma-row">
+                    Reunião Geral Semanal - Sábado às 18h
+                  </div>
+                  <div class="cronograma-row">
+                    Treinamentos Regulares - Diariamente
+                  </div>
+                </div>
+              </div>
+              <div class="chalk-slogan" id="chalk-slogan">
+                ENSINAR É UM PRAZER!
+              </div>
+            </div>
+          </div>
+
+          <div id="view-regimento" class="view-content">
+            <div class="page-panel">
+              <div class="page-header">
+                <div class="title-area">
+                  <i class="fa-solid fa-file-invoice"></i>
+                  <div>
+                    <h2>Regimento Interno</h2>
+                    <p>Regras, normas e diretrizes internas dos Guias.</p>
+                    <span class="permission-badge"
+                      ><i class="fa-solid fa-shield"></i> Permissão
+                      exclusiva</span
+                    >
+                  </div>
+                </div>
+                <button
+                  class="btn-action"
+                  id="btn-editar-regimento"
+                  onclick="toggleRegimentoEdition()"
+                >
+                  Editar conteúdo
+                </button>
+              </div>
+              <div
+                class="regramento-section"
+                id="regimento-section"
+                contenteditable="false"
+              >
+                <h3>1. Disposições Gerais</h3>
+                <p>
+                  Os Guias são responsáveis por aplicar aulas e treinamentos com
+                  excelência, seguindo todas as diretrizes estabelecidas pela
+                  liderança.
+                </p>
+                <ul>
+                  <li>
+                    Os Guias devem agir com comprometimento e responsabilidade.
+                  </li>
+                  <li>
+                    Devem conhecer todas as regras e aplicá-las corretamente.
+                  </li>
+                  <li>
+                    É dever do Guia manter-se atualizado sobre todas as
+                    mudanças.
+                  </li>
+                </ul>
+              </div>
+              <hr />
+              <div
+                class="regramento-section"
+                id="aplicacao-section"
+                contenteditable="false"
+              >
+                <h3>2. Aplicação de Aulas</h3>
+                <p>
+                  A aplicação de aulas deve seguir os padrões definidos para
+                  garantir qualidade e padronização.
+                </p>
+                <ul>
+                  <li>
+                    Verifique sempre a disponibilidade dos assuntos antes da
+                    aplicação.
+                  </li>
+                  <li>Siga o roteiro da aula conforme o material oficial.</li>
+                  <li>
+                    Registre corretamente todas as informações no sistema.
+                  </li>
+                </ul>
+              </div>
+              <hr />
+              <div
+                class="regramento-section"
+                id="conduta-section"
+                contenteditable="false"
+              >
+                <h3>3. Conduta</h3>
+                <p>
+                  É esperado que todos os Guias mantenham uma conduta exemplar
+                  dentro e fora do ambiente de trabalho.
+                </p>
+                <ul>
+                  <li>Respeite todos os membros e superiores.</li>
+                  <li>Evite conflitos e mantenha a postura profissional.</li>
+                  <li>Comunique à liderança qualquer irregularidade.</li>
+                </ul>
+              </div>
+              <p
+                style="
+                  font-size: 0.8rem;
+                  color: var(--text-light);
+                  margin-top: 24px;
+                "
+              >
+                Última atualização:
+                <span id="update-timestamp">08/05/2026 às 14:32</span> por Seu
+                Nome
+              </p>
+            </div>
+          </div>
+
+          <div id="view-planilhas" class="view-content">
+            <div class="page-panel">
+              <div class="page-header">
+                <div class="title-area">
+                  <i class="fa-solid fa-table" style="color: #2e7d32"></i>
+                  <div>
+                    <h2>Planilhas Oficiais</h2>
+                    <p>
+                      Acesse as planilhas externas de controle e organização.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div id="planilhas-list"></div>
+            </div>
+          </div>
+
+          <div id="view-feedback" class="view-content">
+            <div class="page-panel">
+              <div class="page-header">
+                <div class="title-area">
+                  <i
+                    class="fa-regular fa-comment-dots"
+                    style="color: #0288d1"
+                  ></i>
+                  <div>
+                    <h2>Feedback e Sugestões</h2>
+                    <p>Envie relatórios, críticas ou sugestões de melhoria.</p>
+                  </div>
+                </div>
+              </div>
+                  <div class="feedback-box" id="feedback-form-container">
+                <h4><i class="fa-solid fa-paste"></i> Modelo de Feedback</h4>
+                <div id="feedback-template" class="feedback-template-preview"></div>
+                <div class="feedback-form-row">
+                  <label for="input-feedback-id">Nick/ID do Guia</label>
+                  <input id="input-feedback-id" type="text" placeholder="Nick do guia" />
+                </div>
+                <div class="feedback-form-row">
+                  <label for="input-feedback-reason">Motivo</label>
+                  <input id="input-feedback-reason" type="text" placeholder="Motivo da avaliação" />
+                </div>
+                <div class="feedback-form-row">
+                  <label for="input-feedback-description">Descrição do Feedback</label>
+                  <textarea id="input-feedback-description" rows="4" placeholder="Descreva o desempenho, conquistas e pontos de melhoria"></textarea>
+                </div>
+                <div class="feedback-form-row">
+                  <label for="input-feedback-suggestion">Sugestão de Melhoria</label>
+                  <textarea id="input-feedback-suggestion" rows="3" placeholder="Sugestão para o aprimoramento do trabalho"></textarea>
+                </div>
+                <div class="feedback-form-actions">
+                  <button class="btn-action" type="button" onclick="copyFeedbackTemplate()">
+                    <i class="fa-regular fa-copy"></i> Copiar modelo
+                  </button>
+                  <span id="feedback-copy-status" class="feedback-copy-status"></span>
+                </div>
+              </div>
+              <p style="font-size: 0.95rem; color: var(--text-secondary)">
+                Use o formulário oficial para enviar sua avaliação:
+              </p>
+              <a
+                href="https://docs.google.com/forms/d/e/1FAIpQLScjepYzVkd5FLZ8ONcpBXUjvrjYlO4uS9T4WkdMMRUiW-ec1w/viewform"
+                target="_blank"
+                class="btn-form"
+                ><i class="fa-solid fa-file-signature"></i> Abrir formulário oficial</a
+              >
+            </div>
+          </div>
+
+          <div id="view-hall" class="view-content">
+            <div class="page-panel">
+              <div class="page-header">
+                <div class="title-area">
+                  <i class="fa-solid fa-trophy" style="color: #fbc02d"></i>
+                  <div>
+                    <h2>Hall de Fama</h2>
+                    <p>Histórico de líderes importantes e seus anos de atuação.</p>
+                  </div>
+                </div>
+                <button
+                  class="btn-action"
+                  id="hall-edit-btn"
+                  onclick="toggleHallEdition()"
+                >
+                  Editar Hall
+                </button>
+              </div>
+              <div id="hall-content"></div>
+            </div>
+          </div>
+          <div id="view-usuarios" class="view-content">
+            <div class="page-panel">
+              <div class="page-header">
+                <div class="title-area">
+                  <i class="fa-solid fa-users" style="color: #0288d1"></i>
+                  <div>
+                    <h2>Usuários</h2>
+                    <p>Gerencie cargos e acessos de cada membro da equipe.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="user-management-panel">
+                <div class="user-management-header">
+                  <span class="user-management-note">Edite o cargo para atualizar o acesso automaticamente.</span>
+                </div>
+                <div id="users-content"></div>
+                <div class="role-order-collapsible" id="role-order-collapsible">
+                  <div class="role-order-header" onclick="toggleRoleOrderMenu()">
+                    <div class="role-order-header-title">
+                      <i class="fa-solid fa-arrow-up-down"></i>
+                      Ordem dos Cargos
+                    </div>
+                    <div class="role-order-toggle" id="role-order-toggle">▼</div>
+                  </div>
+                  <div class="role-order-content" id="role-order-content-panel">
+                    <div id="role-order-list"></div>
+                    <div class="role-order-actions">
+                      <button class="btn-edit" type="button" onclick="renderRoleOrderControls();">
+                        <i class="fa-solid fa-pencil"></i> Editar ordem
+                      </button>
+                      <button class="btn-save" type="button" onclick="saveRoleOrder();">
+                        <i class="fa-solid fa-check"></i> Salvar ordem
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="view-documentos" class="view-content">
+            <div class="page-panel">
+              <div class="page-header">
+                <div class="title-area">
+                  <i
+                    class="fa-regular fa-folder-open"
+                    style="color: #fbc02d"
+                  ></i>
+                  <div>
+                    <h2>Documentos Acadêmicos</h2>
+                    <p>Materiais de treinamento e explicativos oficiais.</p>
+                  </div>
+                </div>
+              </div>
+              <div id="lista-documentos"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="widgets-column">
+          <div class="widget-box">
+            <p class="widget-title">
+              <i
+                class="fa-solid fa-circle-info"
+                style="color: var(--primary-color)"
+              ></i>
+              Informações
+            </p>
+            <div
+              style="
+                display: grid;
+                gap: 14px;
+                font-size: 0.95rem;
+                line-height: 1.5;
+              "
+            >
+              <div>
+                <span style="color: var(--text-light)">Categoria</span>
+                <p id="info-categoria" style="font-weight: 700">
+                  Quadro de Avisos
+                </p>
+              </div>
+              <div>
+                <span style="color: var(--text-light)">Total de Tópicos</span>
+                <p id="info-topicos" style="font-weight: 700">Múltiplos</p>
+              </div>
+              <div>
+                <span style="color: var(--text-light)">Última Atualização</span>
+                <p style="font-weight: 700">08/05/2026 às 14:32</p>
+              </div>
+              <div>
+                <span style="color: var(--text-light)">Atualizado por</span>
+                <p style="font-weight: 700">Seu Nome (Vice-Líder)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="widget-box">
+            <p class="widget-title">
+              <i
+                class="fa-solid fa-bolt"
+                style="color: var(--primary-color)"
+              ></i>
+              Acesso Rápido
+            </p>
+            <div
+              class="link-card"
+              style="cursor: pointer"
+              onclick="navigateTo('planilhas')"
+            >
+              <div class="link-card-info">
+                <i class="fa-solid fa-table"></i>
+                <div>
+                  <p style="font-size: 0.95rem">Planilhas</p>
+                  <span style="font-size: 0.82rem"
+                    >Acessar planilhas de controle</span
+                  >
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-right arrow-icon"></i>
+            </div>
+            <div
+              class="link-card"
+              style="cursor: pointer"
+              onclick="navigateTo('feedback')"
+            >
+              <div class="link-card-info">
+                <i class="fa-regular fa-comment-dots"></i>
+                <div>
+                  <p style="font-size: 0.95rem">Feedback</p>
+                  <span style="font-size: 0.82rem"
+                    >Enviar feedback ou sugestões</span
+                  >
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-right arrow-icon"></i>
+            </div>
+            <div
+              class="link-card"
+              style="cursor: pointer"
+              onclick="navigateTo('documentos')"
+            >
+              <div class="link-card-info">
+                <i class="fa-regular fa-file-lines"></i>
+                <div>
+                  <p style="font-size: 0.95rem">Documentos</p>
+                  <span style="font-size: 0.82rem"
+                    >Acessar documentos importantes</span
+                  >
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-right arrow-icon"></i>
+            </div>
+          </div>
+
+          <div class="widget-box hidden" id="admin-config-panel">
+            <p class="widget-title">
+              <i
+                class="fa-solid fa-cog"
+                style="color: var(--primary-color)"
+              ></i>
+              Configuração Avançada
+            </p>
+            <div class="config-panel">
+              <fieldset>
+                <legend>Editor de Página</legend>
+                <div class="config-row full">
+                  <label for="input-site-name">Nome do site</label>
+                  <input id="input-site-name" type="text" />
+                </div>
+                <div class="config-row full">
+                  <label for="input-banner-title">Título do banner</label>
+                  <input id="input-banner-title" type="text" />
+                </div>
+                <div class="config-row full">
+                  <label for="input-banner-subtitle">Subtítulo do banner</label>
+                  <input id="input-banner-subtitle" type="text" />
+                </div>
+                <div class="config-row">
+  <div>
+    <label for="input-banner-icon">Ícone do banner</label>
+    <select id="input-banner-icon">
+      <option value="fa-star">Estrela</option>
+      <option value="fa-heart">Coração</option>
+      <option value="fa-shield-halved">Escudo</option>
+      <option value="fa-book-open">Livro</option>
+      <option value="custom">Usar minha imagem abaixo</option>
+    </select>
+  </div>
+  <div>
+    <label for="input-banner-image">URL da Imagem</label>
+    <input id="input-banner-image" type="url" placeholder="Cole o link da imagem aqui..." />
+  </div>
+</div>                 
+                    </select>
+                  </div>
+                  <div>
+                    <label for="input-banner-image"
+                      >Imagem do banner (URL)</label
+                    >
+                    <input
+                      id="input-banner-image"
+                      type="url"
+                      placeholder="https://..."
+                    />
+                  </div>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Ajustes de Layout</legend>
+                <div class="config-row">
+                  <div>
+                    <label for="input-font-size">Tamanho da fonte</label>
+                    <input
+                      id="input-font-size"
+                      type="range"
+                      min="14"
+                      max="20"
+                      step="1"
+                    />
+                  </div>
+                  <div>
+                    <label for="input-sidebar-width"
+                      >Largura da barra lateral</label
+                    >
+                    <input
+                      id="input-sidebar-width"
+                      type="range"
+                      min="200"
+                      max="320"
+                      step="10"
+                    />
+                  </div>
+                </div>
+                <div class="config-row full">
+                  <label for="input-nav-size">Tamanho dos menus</label>
+                  <input
+                    id="input-nav-size"
+                    type="range"
+                    min="12"
+                    max="18"
+                    step="1"
+                  />
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Permissões por Cargo</legend>
+                <div id="role-permission-controls"></div>
+              </fieldset>
+              <fieldset>
+                <legend>Cores do Tema</legend>
+                <div class="config-row">
+                  <div>
+                    <label for="input-primary-color">Cor Primária <span class="color-label">(Botões e destaques)</span></label>
+                    <input id="input-primary-color" type="color" />
+                  </div>
+                  <div>
+                    <label for="input-background-color">Fundo Principal <span class="color-label">(Plano de fundo geral)</span></label>
+                    <input id="input-background-color" type="color" />
+                  </div>
+                </div>
+                <div class="config-row">
+                  <div>
+                    <label for="input-card-color">Cor dos cartões <span class="color-label">(Cartões e painéis)</span></label>
+                    <input id="input-card-color" type="color" />
+                  </div>
+                  <div>
+                    <label for="input-sidebar-color">Cor da barra lateral <span class="color-label">(Menu lateral)</span></label>
+                    <input id="input-sidebar-color" type="color" />
+                  </div>
+                </div>
+                <div class="config-row full">
+                  <label for="input-text-color">Cor do texto <span class="color-label">(Títulos e corpo)</span></label>
+                  <input id="input-text-color" type="color" />
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Conteúdo Rápido</legend>
+                <div class="config-row full">
+                  <label for="input-publication-title"
+                    >Título da publicação</label
+                  >
+                  <input id="input-publication-title" type="text" />
+                </div>
+                <div class="config-row full">
+                  <label for="input-publication-text"
+                    >Texto da publicação</label
+                  >
+                  <textarea id="input-publication-text"></textarea>
+                </div>
+                <div class="config-row full">
+                  <label for="input-feedback-template"
+                    >Template de feedback</label
+                  >
+                  <textarea id="input-feedback-template"></textarea>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Ordem dos Cargos</legend>
+                <div id="role-order-panel" style="display:grid;gap:8px;"></div>
+                <div style="display:flex;gap:8px;margin-top:8px;">
+                  <button class="btn-action" type="button" onclick="renderRoleOrderControls();">Editar ordem</button>
+                  <button class="btn-action" type="button" onclick="saveRoleOrder();">Salvar ordem</button>
+                </div>
+              </fieldset>
+              <button class="btn-save" onclick="saveAdminSettings()">
+                Salvar configuração
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const sections = [
+        { id: "inicio", label: "Início", icon: "fa-house" },
+        { id: "regimento", label: "Regimento Interno", icon: "fa-file-lines" },
+        { id: "hall", label: "Hall de Fama", icon: "fa-trophy" },
+        { id: "usuarios", label: "Usuários", icon: "fa-users" },
+        { id: "planilhas", label: "Planilhas", icon: "fa-table" },
+        { id: "feedback", label: "Feedback", icon: "fa-comment-dots" },
+        { id: "documentos", label: "Documentos", icon: "fa-folder-open" },
+      ];
+
+      const availableRoles = [
+        "Líder",
+        "Vice-Líder",
+        "Auxiliar",
+        "Fiscal",
+        "Membro",
+      ];
+
+      const defaultRolePermissions = {
+        Líder: ["inicio", "regimento", "hall", "usuarios", "planilhas", "feedback", "documentos"],
+        "Vice-Líder": [
+          "inicio",
+          "regimento",
+          "hall",
+          "usuarios",
+          "planilhas",
+          "feedback",
+          "documentos",
+        ],
+        Auxiliar: ["inicio", "regimento", "hall", "planilhas", "feedback", "documentos"],
+        Fiscal: ["inicio", "regimento", "hall", "planilhas", "feedback", "documentos"],
+        Membro: ["inicio", "regimento", "hall", "planilhas", "documentos"],
+      };
+
+      const defaultSettings = { roleOrder: ["Líder", "Vice-Líder", "Auxiliar", "Fiscal", "Membro"],
+        role: "Vice-Líder",
+        theme: "light",
+        sidebarWidth: 240,
+        rootFontSize: 16,
+        navFontSize: 14,
+        bannerIcon: "fa-star",
+        bannerImageUrl: "https://imgur.com/a/wK1NoJ7",
+        pageName: "GUIAS",
+        bannerTitle: "GUIAS",
+        bannerSubtitle: "Seja bem-vindo aos Guias",
+        publicationTitle: "Hall de Líderes",
+        publicationText:
+          "O líder compartilha sua experiência e dá dicas para aqueles que desejam fazer parte da equipe de Guias.",
+        feedbackTemplate:
+          "[ID DO GUIA]:\n[MOTIVO]:\n[DESCRIÇÃO DO FEEDBACK]:\n[SUGESTÃO DE MELHORIA]:",
+        profileName: "Seu Nome",
+        profileOnline: "online",
+        primaryColor: "#cc0000",
+        backgroundColor: "#f8f9fa",
+        cardColor: "#ffffff",
+        sidebarColor: "#ffffff",
+        textColor: "#333333",
+        rolePermissions: defaultRolePermissions,
+        hallLeaders: [
+          {
+            name: "Espec_tro",
+            division: "Divisão de Guias",
+            years: "2024 - 2025",
+            project: "Organização de estrutura e fluxos internos",
+            highlights:
+              "Implementou relatórios de transparência e centralizou as comunicações internas.",
+            change:
+              "Fortaleceu a governança com melhores padrões de atuação.",
+          },
+          {
+            name: "ZePemba",
+            division: "Divisão de Apoio",
+            years: "2025 - 2026",
+            project: "Treinamentos de equipe e checagem de qualidade",
+            highlights:
+              "Introduziu padrões de acompanhamento e integração de novos membros.",
+            change:
+              "Aprimorou a coesão entre lideranças e executores.",
+          },
+        ],
+        users: [
+          { name: "Espec_tro", role: "Líder" },
+          { name: "ZePemba", role: "Vice-Líder" },
+          { name: "AnaLus", role: "Auxiliar" },
+          { name: "TheusH7", role: "Fiscal" },
+          { name: "Tenys77", role: "Membro" },
+          { name: "Carlos", role: "Membro" },
+        ],
+        spreadsheets: [
+          {
+            title: "[DIC/G] Controle",
+            description: "Planilha de controle geral para liderança e auxiliares.",
+            url: "https://docs.google.com/spreadsheets/d/exemplo1",
+            roles: ["Líder", "Vice-Líder", "Auxiliar", "Fiscal"],
+          },
+          {
+            title: "[DIC/G] Escala Semanal",
+            description: "Cronograma de escala e distribuição de atividades.",
+            url: "https://docs.google.com/spreadsheets/d/exemplo2",
+            roles: ["Líder", "Vice-Líder", "Auxiliar", "Fiscal"],
+          },
+          {
+            title: "[DIC/G] Ações",
+            description: "Histórico de ações realizadas pela equipe.",
+            url: "https://docs.google.com/spreadsheets/d/exemplo3",
+            roles: ["Líder", "Vice-Líder", "Auxiliar", "Fiscal"],
+          },
+          {
+            title: "[DIC/G] Rank de Aulas",
+            description: "Ranking de atuação de aulas visível também para membros.",
+            url: "https://docs.google.com/spreadsheets/d/exemplo4",
+            roles: ["Líder", "Vice-Líder", "Auxiliar", "Fiscal", "Membro"],
+          },
+        ],
+        documents: [
+          { name: "[G] Aula de Formação", icon: "fa-file-pdf" },
+          { name: "[G] Treinamento de Formação 1", icon: "fa-file-pdf" },
+          { name: "[G] Treinamento de Formação 2", icon: "fa-file-pdf" },
+          { name: "[G] Treinamento de Formação 3", icon: "fa-file-pdf" },
+          { name: "[G] Motivos para Invalidação de Aulas", icon: "fa-file-pdf" },
+          { name: "[G] Explicativo de Aulas", icon: "fa-file-pdf" },
+        ],
+        transparencyLog: [
+          {
+            message: "Bem-vindo ao painel de transparência. Todas as mudanças feitas por Líder ou Vice-Líder serão registradas aqui.",
+            timestamp: new Date().toLocaleString(),
+          },
+        ],
+      };
+
+      let settings = {};
+      let editMode = false;
+
+      function loadSettings() {
+        const saved = localStorage.getItem("guias_page_settings");
+        settings = saved ? JSON.parse(saved) : defaultSettings;
+        settings.rolePermissions =
+          settings.rolePermissions || defaultRolePermissions;
+        settings.hallLeaders = settings.hallLeaders || defaultSettings.hallLeaders;
+        settings.users = settings.users || defaultSettings.users;
+        settings.spreadsheets = settings.spreadsheets || defaultSettings.spreadsheets;
+        settings.transparencyLog =
+          settings.transparencyLog || defaultSettings.transparencyLog;
+
+        // garantir que os cargos e usuários padrão sejam aplicados quando há dados antigos no localStorage
+        const requiredUserNames = defaultSettings.users.map((user) => user.name);
+        const currentUserNames = Array.isArray(settings.users)
+          ? settings.users.map((user) => user.name)
+          : [];
+        const missingDefaultUsers = requiredUserNames.some(
+          (name) => !currentUserNames.includes(name),
+        );
+        if (missingDefaultUsers || settings.users.length !== defaultSettings.users.length) {
+          settings.users = defaultSettings.users;
+        }
+
+        if (!availableRoles.includes(settings.role)) {
+          settings.role = "Membro";
+        }
+
+        setTheme(settings.theme);
+        document.documentElement.style.setProperty(
+          "--sidebar-width",
+          settings.sidebarWidth + "px",
+        );
+        document.documentElement.style.setProperty(
+          "--root-font-size",
+          settings.rootFontSize + "px",
+        );
+        document.documentElement.style.setProperty(
+          "--nav-font-size",
+          settings.navFontSize + "px",
+        );
+        document.getElementById("profile-name-input").value =
+          settings.profileName;
+        document.getElementById("profile-role-input").value =
+          settings.role;
+        document.getElementById("user-name").textContent = settings.profileName;
+        document.getElementById("user-role-label").textContent =
+          settings.role;
+        updateProfileStatus();
+        document.getElementById("site-name").textContent = settings.pageName;
+        document.getElementById("banner-title").textContent =
+          settings.bannerTitle;
+        document.getElementById("banner-subtitle").textContent =
+          settings.bannerSubtitle;
+        document.getElementById("publication-title").textContent =
+          settings.publicationTitle;
+        document.getElementById("publication-text").textContent =
+          settings.publicationText;
+        document.getElementById("feedback-template").textContent =
+          settings.feedbackTemplate;
+        document.getElementById("banner-icon-left").className =
+          "fa-solid " + settings.bannerIcon;
+        document.getElementById("banner-icon-right").className =
+          "fa-solid " + settings.bannerIcon;
+        document.getElementById("header-icon").className =
+          "fa-solid " + settings.bannerIcon;
+        settings.hallLeaders = settings.hallLeaders || defaultSettings.hallLeaders;
+        settings.users = settings.users || defaultSettings.users;
+        settings.spreadsheets = settings.spreadsheets || defaultSettings.spreadsheets;
+        settings.documents = settings.documents || defaultSettings.documents || [];
+        settings.roleOrder = settings.roleOrder || defaultSettings.roleOrder;
+        settings.transparencyLog =
+          settings.transparencyLog || defaultSettings.transparencyLog;
+        updateBannerImage(settings.bannerImageUrl);
+        applyColorSettings();
+      }
+
+      function setTheme(theme) {
+        const body = document.body;
+        const icon = document.getElementById("theme-icon");
+        if (theme === "dark") {
+          body.classList.add("dark-mode");
+          icon.className = "fa-solid fa-sun";
+        } else {
+          body.classList.remove("dark-mode");
+          icon.className = "fa-regular fa-moon";
+        }
+        settings.theme = theme;
+        localStorage.setItem("guias_theme", theme);
+      }
+
+      function saveAdminSettings() {
+        settings.pageName =
+          document.getElementById("input-site-name").value.trim() || "GUIAS";
+        settings.bannerTitle =
+          document.getElementById("input-banner-title").value.trim() || "GUIAS";
+        settings.bannerSubtitle =
+          document.getElementById("input-banner-subtitle").value.trim() ||
+          "Seja bem-vindo aos Guias";
+        settings.bannerIcon =
+          document.getElementById("input-banner-icon").value;
+        settings.bannerImageUrl = document
+          .getElementById("input-banner-image")
+          .value.trim();
+        settings.primaryColor =
+          document.getElementById("input-primary-color").value;
+        settings.backgroundColor =
+          document.getElementById("input-background-color").value;
+        settings.cardColor =
+          document.getElementById("input-card-color").value;
+        settings.sidebarColor =
+          document.getElementById("input-sidebar-color").value;
+        settings.textColor =
+          document.getElementById("input-text-color").value;
+        settings.rootFontSize = parseInt(
+          document.getElementById("input-font-size").value,
+          10,
+        );
+        settings.sidebarWidth = parseInt(
+          document.getElementById("input-sidebar-width").value,
+          10,
+        );
+        settings.navFontSize = parseInt(
+          document.getElementById("input-nav-size").value,
+          10,
+        );
+        settings.publicationTitle =
+          document.getElementById("input-publication-title").value.trim() ||
+          defaultSettings.publicationTitle;
+        settings.publicationText =
+          document.getElementById("input-publication-text").value.trim() ||
+          defaultSettings.publicationText;
+        settings.feedbackTemplate =
+          document.getElementById("input-feedback-template").value.trim() ||
+          defaultSettings.feedbackTemplate;
+        document.getElementById("user-name").textContent = settings.profileName;
+        updateProfileStatus();
+
+        const permissionControls = document.querySelectorAll(
+          "[data-role-permission]",
+        );
+        permissionControls.forEach((control) => {
+          const [role, section] = control.dataset.rolePermission.split("|");
+          if (!settings.rolePermissions[role])
+            settings.rolePermissions[role] = [];
+          if (
+            control.checked &&
+            !settings.rolePermissions[role].includes(section)
+          ) {
+            settings.rolePermissions[role].push(section);
+          } else if (
+            !control.checked &&
+            settings.rolePermissions[role].includes(section)
+          ) {
+            settings.rolePermissions[role] = settings.rolePermissions[
+              role
+            ].filter((item) => item !== section);
+          }
+        });
+
+        localStorage.setItem("guias_page_settings", JSON.stringify(settings));
+        applySettings();
+        updateRoleView(settings.role);
+        alert("Configurações salvas com sucesso.");
+      }
+
+      function applyColorSettings() {
+        document.documentElement.style.setProperty(
+          "--primary-color",
+          settings.primaryColor,
+        );
+        document.documentElement.style.setProperty(
+          "--bg-color",
+          settings.backgroundColor,
+        );
+        document.documentElement.style.setProperty(
+          "--card-bg",
+          settings.cardColor,
+        );
+        document.documentElement.style.setProperty(
+          "--sidebar-bg",
+          settings.sidebarColor,
+        );
+        document.documentElement.style.setProperty(
+          "--text-color",
+          settings.textColor,
+        );
+      }
+
+      function applySettings() {
+        document.getElementById("user-name").textContent = settings.profileName;
+        document.getElementById("user-role-label").textContent = settings.role;
+        updateProfileStatus();
+        document.getElementById("site-name").textContent = settings.pageName;
+        document.getElementById("banner-title").textContent =
+          settings.bannerTitle;
+        document.getElementById("banner-subtitle").textContent =
+          settings.bannerSubtitle;
+        document.getElementById("publication-title").textContent =
+          settings.publicationTitle;
+        document.getElementById("publication-text").textContent =
+          settings.publicationText;
+        document.getElementById("feedback-template").textContent =
+          settings.feedbackTemplate;
+        document.getElementById("banner-icon-left").className =
+          "fa-solid " + settings.bannerIcon;
+        document.getElementById("banner-icon-right").className =
+          "fa-solid " + settings.bannerIcon;
+        document.getElementById("header-icon").className =
+          "fa-solid " + settings.bannerIcon;
+        document.documentElement.style.setProperty(
+          "--sidebar-width",
+          settings.sidebarWidth + "px",
+        );
+        document.documentElement.style.setProperty(
+          "--root-font-size",
+          settings.rootFontSize + "px",
+        );
+        document.documentElement.style.setProperty(
+          "--nav-font-size",
+          settings.navFontSize + "px",
+        );
+        updateBannerImage(settings.bannerImageUrl);
+        applyColorSettings();
+        fillAdminForm();
+      }
+
+      function updateBannerImage(url) {
+        const img = document.getElementById("banner-image");
+        let imageUrl = url;
+        if (url && url.includes("imgur.com/") && !url.match(/\.(jpg|jpeg|png|gif)$/i)) {
+          imageUrl = url.replace(/https?:\/\/(www\.)?imgur\.com\//, "https://i.imgur.com/") + ".jpg";
+        }
+        if (imageUrl) {
+          img.src = imageUrl;
+          img.classList.remove("hidden");
+        } else {
+          img.classList.add("hidden");
+          img.src = "";
+        }
+      }
+
+      function changeRole(role) {
+        settings.role = role;
+        localStorage.setItem("guias_page_settings", JSON.stringify(settings));
+        updateRoleView(role);
+      }
+
+      function updateRoleView(role) {
+        const permitted =
+          settings.rolePermissions[role] || defaultRolePermissions[role];
+        document
+          .querySelectorAll(".view-content")
+          .forEach((section) => section.classList.remove("active"));
+        document
+          .querySelectorAll(".top-nav a, .nav-item")
+          .forEach((element) => element.classList.remove("active"));
+        document
+          .querySelectorAll(".top-nav a, .nav-item")
+          .forEach((element) => {
+            const target = element.dataset.target;
+            if (target) {
+              element.classList.toggle("hidden", !permitted.includes(target));
+            }
+          });
+
+        const currentSelection = document.querySelector(
+          ".top-nav a.active, .nav-item.active",
+        );
+        const fallback = permitted.includes("inicio")
+          ? "inicio"
+          : permitted[0] || "inicio";
+        const targetSection = currentSelection
+          ? currentSelection.dataset.target
+          : fallback;
+        navigateTo(targetSection, true);
+
+        const adminPanel = document.getElementById("admin-config-panel");
+        const editButton = document.getElementById("btn-editar-regimento");
+        const hallEditButton = document.getElementById("hall-edit-btn");
+        const canEdit = role === "Líder" || role === "Vice-Líder";
+        adminPanel.classList.toggle("hidden", !canEdit);
+        editButton.disabled = !canEdit;
+        editButton.title = canEdit
+          ? "Editar conteúdo"
+          : "Apenas Líder ou Vice-Líder";
+        if (hallEditButton) {
+          hallEditButton.classList.toggle("hidden", !canEdit);
+          if (!canEdit) {
+            hallEditButton.textContent = "Editar Hall";
+            document.body.classList.remove("hall-edit-mode");
+          }
+        }
+        document.getElementById("user-role-label").textContent = role;
+        document.getElementById("help-request").disabled =
+          !permitted.includes("feedback");
+        if (!permitted.includes("feedback")) {
+          document.getElementById("help-request").title =
+            "Feedback não disponível para este cargo";
+        } else {
+          document.getElementById("help-request").title = "Abrir solicitação";
+        }
+        updateInfoPanel(targetSection);
+      }
+
+      function updateInfoPanel(currentSectionId) {
+        const infoCategoria = document.getElementById("info-categoria");
+        const infoTopicos = document.getElementById("info-topicos");
+        const current =
+          sections.find((item) => item.id === currentSectionId) || sections[0];
+        infoCategoria.textContent = current.label;
+        const counts = {
+          inicio: "1 Publicação",
+          regimento: "12 itens",
+          hall: `${settings.hallLeaders.length} Líderes Históricos`,
+          usuarios: `${settings.users.length} Usuários gerenciados`,
+          planilhas: "3 Planilhas Ativas",
+          feedback: "Formulário Ativo",
+          documentos:
+            document.getElementById("lista-documentos").children.length +
+            " Arquivos",
+        };
+        infoTopicos.textContent = counts[currentSectionId] || "Múltiplos";
+      }
+
+      function navigateTo(target, force = false) {
+        const permitted =
+          settings.rolePermissions[settings.role] ||
+          defaultRolePermissions[settings.role];
+        if (!permitted.includes(target) && !force) {
+          return;
+        }
+        document
+          .querySelectorAll(".view-content")
+          .forEach((el) => el.classList.remove("active"));
+        document
+          .querySelectorAll(".nav-item, .top-nav a")
+          .forEach((el) => el.classList.remove("active"));
+        const view = document.getElementById("view-" + target);
+        const sidebarItem = document.querySelector(
+          `.nav-item[data-target="${target}"]`,
+        );
+        const topLink = document.querySelector(
+          `.top-nav a[data-target="${target}"]`,
+        );
+        if (view) view.classList.add("active");
+        if (sidebarItem) sidebarItem.classList.add("active");
+        if (topLink) topLink.classList.add("active");
+        if (target === "hall") {
+          renderHallContent();
+        }
+        if (target === "usuarios") {
+          renderUsersManagement();
+        }
+        if (target === "planilhas") {
+          buildPlanilhasList();
+        }
+        if (target === "feedback") {
+          renderFeedbackForm();
+        }
+        updateInfoPanel(target);
+      }
+
+      function renderFeedbackForm() {
+        const container = document.getElementById("feedback-form-container");
+        if (!container) return;
+        const permissions = settings.rolePermissions[settings.role] || defaultRolePermissions[settings.role] || [];
+        const hasPermission = permissions.includes("feedback");
+        if (!hasPermission) {
+          container.innerHTML = `<p style="color: var(--text-secondary);">Você não tem permissão para acessar feedback.</p>`;
+          return;
+        }
+        const canEdit = ["Líder", "Vice-Líder", "Auxiliar", "Fiscal"].includes(settings.role);
+        container.innerHTML = `
+          <h4><i class="fa-solid fa-paste"></i> Modelo de Feedback</h4>
+          <div id="feedback-template" class="feedback-template-preview"></div>
+          <div class="feedback-form-row">
+            <label for="input-feedback-id">Nick/ID do Guia</label>
+            <input id="input-feedback-id" type="text" placeholder="Nick do guia" />
+          </div>
+          <div class="feedback-form-row">
+            <label for="input-feedback-reason">Motivo</label>
+            <input id="input-feedback-reason" type="text" placeholder="Motivo da avaliação" />
+          </div>
+          <div class="feedback-form-row">
+            <label for="input-feedback-description">Descrição do Feedback</label>
+            <textarea id="input-feedback-description" rows="4" placeholder="Descreva o desempenho, conquistas e pontos de melhoria"></textarea>
+          </div>
+          <div class="feedback-form-row">
+            <label for="input-feedback-suggestion">Sugestão de Melhoria</label>
+            <textarea id="input-feedback-suggestion" rows="3" placeholder="Sugestão para o aprimoramento do trabalho"></textarea>
+          </div>
+          <div class="feedback-form-actions">
+            <button class="btn-action" type="button" onclick="copyFeedbackTemplate()">
+              <i class="fa-regular fa-copy"></i> Copiar modelo
+            </button>
+            <span id="feedback-copy-status" class="feedback-copy-status"></span>
+          </div>
+        `;
+        document.getElementById("feedback-template").textContent = settings.feedbackTemplate;
+      }
+
+      function toggleTheme() {
+        const newTheme = document.body.classList.contains("dark-mode")
+          ? "light"
+          : "dark";
+        setTheme(newTheme);
+        localStorage.setItem("guias_page_settings", JSON.stringify(settings));
+      }
+
+      function renderNavMenus() {
+        const sidebarMenu = document.getElementById("sidebar-menu");
+        const topNav = document.getElementById("top-nav-menu");
+        sidebarMenu.innerHTML = "";
+        topNav.innerHTML = "";
+        sections.forEach((section) => {
+          const li = document.createElement("li");
+          li.className = "nav-item";
+          li.dataset.target = section.id;
+          li.innerHTML = `<span><i class="fa-solid ${section.icon}"></i> ${section.label}</span>`;
+          li.addEventListener("click", () => navigateTo(section.id));
+          sidebarMenu.appendChild(li);
+          const a = document.createElement("a");
+          a.dataset.target = section.id;
+          a.textContent = section.label;
+          a.href = "javascript:void(0)";
+          a.addEventListener("click", () => navigateTo(section.id));
+          topNav.appendChild(a);
+        });
+      }
+
+      function renderHallContent() {
+        const container = document.getElementById("hall-content");
+        container.innerHTML = `
+          <div class="hall-card-grid"></div>
+        `;
+        const grid = container.querySelector(".hall-card-grid");
+
+        settings.hallLeaders.forEach((leader, index) => {
+          const card = document.createElement("div");
+          card.className = "hall-card";
+          card.innerHTML = `
+            <div class="hall-card-header">
+              <i class="fa-solid fa-user-tie"></i>
+              <div>
+                <div class="hall-card-title" contenteditable="false" data-field="name" data-index="${index}">${leader.name}</div>
+                <div class="hall-card-subtitle" contenteditable="false" data-field="subtitle" data-index="${index}">${leader.division} • ${leader.years}</div>
+              </div>
+            </div>
+            <div class="hall-card-details" contenteditable="false" data-field="project" data-index="${index}">
+              <span class="hall-card-tag">Projeto</span>${leader.project}
+            </div>
+            <ul class="hall-card-list">
+              <li contenteditable="false" data-field="highlights" data-index="${index}"><strong>Destaque:</strong> ${leader.highlights}</li>
+              <li contenteditable="false" data-field="change" data-index="${index}"><strong>Legado:</strong> ${leader.change}</li>
+            </ul>
+          `;
+          grid.appendChild(card);
+        });
+
+        toggleHallButtonVisibility();
+      }
+
+      function renderUsersManagement() {
+        const container = document.getElementById("users-content");
+        container.innerHTML = "";
+        const table = document.createElement("div");
+        table.className = "users-table";
+
+        const order = settings.roleOrder || defaultSettings.roleOrder;
+        const usersToRender = (settings.users || []).slice().sort((a, b) => {
+          const ia = order.indexOf(a.role);
+          const ib = order.indexOf(b.role);
+          if (ia === ib) return a.name.localeCompare(b.name);
+          if (ia === -1) return 99;
+          if (ib === -1) return -99;
+          return ia - ib;
+        });
+
+        usersToRender.forEach((user) => {
+          const origIndex = settings.users.findIndex((u) => u.name === user.name);
+          const row = document.createElement("div");
+          row.className = "user-row";
+          row.innerHTML = `
+            <div>
+              <strong>${user.name}</strong>
+              <span>Cargo atual: ${user.role}</span>
+            </div>
+            <select class="user-role-select" data-user-index="${origIndex}">
+              ${availableRoles
+                .map(
+                  (role) =>
+                    `<option value="${role}" ${user.role === role ? "selected" : ""}>${role}</option>`,
+                )
+                .join("")}
+            </select>
+            <button class="btn-action" type="button" data-user-index="${origIndex}">Salvar</button>
+          `;
+
+          const select = row.querySelector(".user-role-select");
+          const button = row.querySelector("button");
+
+          select.addEventListener("change", () => {
+            row.querySelector("span").textContent = `Cargo atual: ${select.value}`;
+          });
+
+          button.addEventListener("click", () => {
+            updateUserRole(origIndex, select.value);
+            button.textContent = "Atualizado";
+            setTimeout(() => (button.textContent = "Salvar"), 1200);
+          });
+
+          table.appendChild(row);
+        });
+
+        container.appendChild(table);
+
+        const canViewTransparency = ["Líder", "Vice-Líder"].includes(settings.role);
+        if (canViewTransparency) {
+          const transparencyCollapsible = document.createElement("div");
+          transparencyCollapsible.className = "transparency-collapsible";
+          
+          const header = document.createElement("div");
+          header.className = "transparency-header";
+          header.onclick = () => toggleTransparencyLog();
+          header.innerHTML = `
+            <div class="transparency-header-title">
+              <i class="fa-solid fa-list"></i>
+              Registro de Transparência
+            </div>
+            <div class="transparency-toggle" id="transparency-toggle">▼</div>
+          `;
+          
+          const content = document.createElement("div");
+          content.className = "transparency-content";
+          content.id = "transparency-content-panel";
+          content.innerHTML = `
+            <div class="transparency-list">
+              ${settings.transparencyLog
+                .slice(0, 8)
+                .map(
+                  (entry) =>
+                    `<div class="transparency-entry"><span>${entry.timestamp}</span><p>${entry.message}</p></div>`,
+                )
+                .join("")}
+            </div>
+          `;
+          
+          transparencyCollapsible.appendChild(header);
+          transparencyCollapsible.appendChild(content);
+          container.appendChild(transparencyCollapsible);
+        }
+      }
+
+      function toggleTransparencyLog() {
+        const content = document.getElementById("transparency-content-panel");
+        const toggle = document.getElementById("transparency-toggle");
+        if (!content) return;
+        content.classList.toggle("open");
+        toggle.classList.toggle("open");
+      }
+
+      function updateUserRole(index, newRole) {
+        if (!settings.users[index]) return;
+        const previousRole = settings.users[index].role;
+        if (previousRole === newRole) return;
+        settings.users[index].role = newRole;
+        addTransparencyEntry(
+          `${settings.users[index].name} teve seu cargo alterado de ${previousRole} para ${newRole}.`,
+        );
+        if (settings.users[index].name === settings.profileName) {
+          settings.role = newRole;
+          document.getElementById("user-role-label").textContent = newRole;
+          updateRoleView(newRole);
+        }
+        reorderUsers();
+        localStorage.setItem("guias_page_settings", JSON.stringify(settings));
+        renderUsersManagement();
+        renderNavMenus();
+        buildPlanilhasList();
+        buildDocumentList();
+      }
+
+      function toggleHallEdition() {
+        const canEdit = settings.role === "Líder" || settings.role === "Vice-Líder";
+        if (!canEdit) return;
+        const editing = document.body.classList.toggle("hall-edit-mode");
+        document.getElementById("hall-edit-btn").textContent =
+          editing ? "Salvar Hall" : "Editar Hall";
+        document.querySelectorAll("#hall-content [contenteditable]").forEach((el) => {
+          el.contentEditable = editing;
+          el.classList.toggle("editable-field", editing);
+        });
+        if (!editing) {
+          saveHallEdits();
+          alert("Hall de Fama salvo com sucesso.");
+        }
+      }
+
+      function saveHallEdits() {
+        const cards = document.querySelectorAll("#hall-content .hall-card");
+        cards.forEach((card) => {
+          const index = parseInt(
+            card.querySelector("[data-field='name']").dataset.index,
+            10,
+          );
+          const name = card.querySelector("[data-field='name']").textContent.trim();
+          const subtitle = card
+            .querySelector("[data-field='subtitle']")
+            .textContent.trim();
+          const [division, years] = subtitle.split(" • ");
+          const project = card
+            .querySelector("[data-field='project']")
+            .textContent.replace("Projeto", "")
+            .trim();
+          const highlights = card
+            .querySelector("[data-field='highlights']")
+            .textContent.replace("Destaque:", "")
+            .trim();
+          const change = card
+            .querySelector("[data-field='change']")
+            .textContent.replace("Legado:", "")
+            .trim();
+
+          settings.hallLeaders[index] = {
+            name,
+            division: division || settings.hallLeaders[index].division,
+            years: years || settings.hallLeaders[index].years,
+            project,
+            highlights,
+            change,
+          };
+        });
+        localStorage.setItem("guias_page_settings", JSON.stringify(settings));
+        addTransparencyEntry("Hall de Fama foi atualizado.");
+      }
+
+      function addTransparencyEntry(message) {
+        settings.transparencyLog = settings.transparencyLog || [];
+        settings.transparencyLog.unshift({
+          message,
+          timestamp: new Date().toLocaleString(),
+        });
+        if (settings.transparencyLog.length > 20) {
+          settings.transparencyLog.pop();
+        }
+        localStorage.setItem("guias_page_settings", JSON.stringify(settings));
+      }
+
+      function renderRoleOrderControls() {
+        const panel = document.getElementById("role-order-list");
+        const adminPanel = document.getElementById("role-order-panel");
+        const targetPanel = panel || adminPanel;
+        if (!targetPanel) return;
+        targetPanel.innerHTML = "";
+        settings.roleOrder = settings.roleOrder || defaultSettings.roleOrder;
+        settings.roleOrder.forEach((role, idx) => {
+          const row = document.createElement("div");
+          row.className = "role-order-item";
+          row.innerHTML = `
+            <span class="role-order-item-label">${idx + 1}. ${role}</span>
+            <div class="role-order-item-buttons">
+              <button type="button" onclick="moveRolePosition(${idx}, -1)" title="Mover para cima">↑</button>
+              <button type="button" onclick="moveRolePosition(${idx}, 1)" title="Mover para baixo">↓</button>
+            </div>`;
+          targetPanel.appendChild(row);
+        });
+      }
+
+      function toggleRoleOrderMenu() {
+        const content = document.getElementById("role-order-content-panel");
+        const toggle = document.getElementById("role-order-toggle");
+        if (!content) return;
+        content.classList.toggle("open");
+        toggle.classList.toggle("open");
+        if (content.classList.contains("open")) {
+          renderRoleOrderControls();
+        }
+      }
+
+      function moveRolePosition(index, delta) {
+        settings.roleOrder = settings.roleOrder || defaultSettings.roleOrder;
+        const newIndex = index + delta;
+        if (newIndex < 0 || newIndex >= settings.roleOrder.length) return;
+        const arr = settings.roleOrder;
+        const tmp = arr[newIndex];
+        arr[newIndex] = arr[index];
+        arr[index] = tmp;
+        settings.roleOrder = arr;
+        renderRoleOrderControls();
+      }
+
+      function saveRoleOrder() {
+        settings.roleOrder = settings.roleOrder || defaultSettings.roleOrder;
+        localStorage.setItem("guias_page_settings", JSON.stringify(settings));
+        addTransparencyEntry("Ordem de cargos atualizada.");
+        renderUsersManagement();
+      }
+
+      function reorderUsers() {
+        settings.users = settings.users || [];
+        const order = settings.roleOrder || defaultSettings.roleOrder;
+        settings.users.sort((a, b) => {
+          const ia = order.indexOf(a.role);
+          const ib = order.indexOf(b.role);
+          if (ia === ib) return a.name.localeCompare(b.name);
+          if (ia === -1) return 999;
+          if (ib === -1) return -999;
+          return ia - ib;
+        });
+        localStorage.setItem("guias_page_settings", JSON.stringify(settings));
+      }
+
+      function updateRolePermission(role, section, allowed) {
+        if (!settings.rolePermissions[role]) {
+          settings.rolePermissions[role] = [];
+        }
+        if (allowed && !settings.rolePermissions[role].includes(section)) {
+          settings.rolePermissions[role].push(section);
+          addTransparencyEntry(
+            `Permissão de acesso ao tópico ${section} foi concedida ao cargo ${role}.`,
+          );
+        } else if (!allowed) {
+          settings.rolePermissions[role] = settings.rolePermissions[role].filter(
+            (item) => item !== section,
+          );
+          addTransparencyEntry(
+            `Permissão de acesso ao tópico ${section} foi removida do cargo ${role}.`,
+          );
+        }
+        localStorage.setItem("guias_page_settings", JSON.stringify(settings));
+        if (settings.role === role) {
+          updateRoleView(role);
+        }
+      }
+
+      function buildDocumentList() {
+        const container = document.getElementById("lista-documentos");
+        container.innerHTML = "";
+        settings.documents = settings.documents || defaultSettings.documents || [];
+        const canEdit = ["Líder", "Vice-Líder"].includes(settings.role);
+
+        if (canEdit) {
+          const actionBar = document.createElement("div");
+          actionBar.className = "planilha-actions";
+          actionBar.innerHTML = `
+            <button class="btn-action" type="button" onclick="addDocument()">
+              <i class="fa-solid fa-plus"></i> Adicionar documento
+            </button>
+          `;
+          container.appendChild(actionBar);
+        }
+
+        settings.documents.forEach((doc, index) => {
+          const card = document.createElement(canEdit ? "div" : "a");
+          card.className = "link-card";
+          card.dataset.docIndex = index;
+          if (!canEdit) {
+            card.href = "javascript:void(0)";
+            card.addEventListener("click", () => alert(`Abrindo documento: ${doc.name}`));
+          }
+          card.innerHTML = `
+            <div class="link-card-info">
+              <i class="fa-regular ${doc.icon}" style="font-size: 24px; color: #e53935;"></i>
+              <div>
+                ${
+                  canEdit ? `<input class="doc-title-input" value="${doc.name}" />` : `<p>${doc.name}</p>`
+                }
+                ${
+                  canEdit ? `<input class="doc-url-input" value="${doc.url || ''}" />` : `<span>Clique para visualizar o arquivo</span>`
+                }
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right arrow-icon"></i>`;
+
+          if (canEdit) {
+            card.innerHTML += `
+              <div class="sheet-actions">
+                <button class="btn-action" type="button" onclick="saveDocument(${index})">Salvar</button>
+                <button class="btn-delete" type="button" onclick="removeDocument(${index})">Remover</button>
+              </div>
+            `;
+          }
+
+          container.appendChild(card);
+        });
+      }
+
+      function addDocument() {
+        settings.documents = settings.documents || [];
+        settings.documents.push({ name: "[G] Novo Documento", icon: "fa-file-pdf", url: "" });
+        addTransparencyEntry("Novo documento adicionado.");
+        localStorage.setItem("guias_page_settings", JSON.stringify(settings));
+        buildDocumentList();
+      }
+
+      function saveDocument(index) {
+        const container = document.getElementById("lista-documentos");
+        const card = container.querySelector(`.link-card[data-doc-index="${index}"]`);
+        if (!card) return;
+        const titleInput = card.querySelector(".doc-title-input");
+        const urlInput = card.querySelector(".doc-url-input");
+        settings.documents[index].name = titleInput.value.trim() || settings.documents[index].name;
+        settings.documents[index].url = urlInput.value.trim();
+        addTransparencyEntry(`Documento ${settings.documents[index].name} atualizado.`);
+        localStorage.setItem("guias_page_settings", JSON.stringify(settings));
+        buildDocumentList();
+      }
+
+      function removeDocument(index) {
+        const removed = settings.documents.splice(index, 1)[0];
+        addTransparencyEntry(`Documento ${removed.name} foi removido.`);
+        localStorage.setItem("guias_page_settings", JSON.stringify(settings));
+        buildDocumentList();
+      }
+
+      function buildPlanilhasList() {
+        const container = document.getElementById("planilhas-list");
+        container.innerHTML = "";
+        const canEdit = ["Líder", "Vice-Líder"].includes(settings.role);
+        const visibleSheets = settings.spreadsheets.filter((sheet) =>
+          sheet.roles.includes(settings.role),
+        );
+
+        if (canEdit) {
+          const actionBar = document.createElement("div");
+          actionBar.className = "planilha-actions";
+          actionBar.innerHTML = `
+            <button class="btn-action" type="button" onclick="addSpreadsheet()">
+              <i class="fa-solid fa-plus"></i> Adicionar planilha
+            </button>
+          `;
+          container.appendChild(actionBar);
+        }
+
+        if (!visibleSheets.length) {
+          container.innerHTML += `
+            <div class="empty-state">
+              <p>Você não tem planilhas disponíveis no momento.</p>
+            </div>
+          `;
+          return;
+        }
+
+        visibleSheets.forEach((sheet, index) => {
+          const card = document.createElement(canEdit ? "div" : "a");
+          card.className = "link-card";
+          card.dataset.sheetIndex = index;
+          if (!canEdit) {
+            card.href = sheet.url;
+            card.target = "_blank";
+          }
+          card.innerHTML = `
+            <div class="link-card-info">
+              <i class="fa-regular fa-file-excel" style="font-size: 24px; color: #2e7d32;"></i>
+              <div>
+                ${
+                  canEdit
+                    ? `<input class="sheet-title-input" value="${sheet.title}" />`
+                    : `<p>${sheet.title}</p>`
+                }
+                ${
+                  canEdit
+                    ? `<textarea class="sheet-desc-input" rows="2">${sheet.description}</textarea>`
+                    : `<span>${sheet.description}</span>`
+                }
+                ${
+                  canEdit
+                    ? `<input class="sheet-url-input" value="${sheet.url}" />`
+                    : `<span class="sheet-link">${sheet.url}</span>`
+                }
+              </div>
+            </div>
+            <div class="sheet-actions">
+              ${
+                canEdit
+                  ? `<button class="btn-action" type="button" onclick="saveSpreadsheet(${index})">Salvar</button>
+                     <button class="btn-delete" type="button" onclick="removeSpreadsheet(${index})">Remover</button>`
+                  : `<i class="fa-solid fa-arrow-up-right-from-square arrow-icon"></i>`
+              }
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      function addSpreadsheet() {
+        settings.spreadsheets.push({
+          title: "[DIC/G] Nova Planilha",
+          description: "Descrição da nova planilha.",
+          url: "https://docs.google.com/spreadsheets/d/",
+          roles: ["Líder", "Vice-Líder", "Auxiliar", "Fiscal"],
+        });
+        addTransparencyEntry("Nova planilha foi adicionada ao painel.");
+        localStorage.setItem("guias_page_settings", JSON.stringify(settings));
+        buildPlanilhasList();
+      }
+
+      function saveSpreadsheet(index) {
+        const container = document.getElementById("planilhas-list");
+        const card = container.querySelectorAll(".link-card")[index + 1];
+        if (!card) return;
+        const titleInput = card.querySelector(".sheet-title-input");
+        const descInput = card.querySelector(".sheet-desc-input");
+        const urlInput = card.querySelector(".sheet-url-input");
+        const previous = { ...settings.spreadsheets[index] };
+        settings.spreadsheets[index].title = titleInput.value.trim() || settings.spreadsheets[index].title;
+        settings.spreadsheets[index].description = descInput.value.trim();
+        settings.spreadsheets[index].url = urlInput.value.trim();
+        addTransparencyEntry(
+          `Planilha ${previous.title} foi atualizada para ${settings.spreadsheets[index].title}.`,
+        );
+        localStorage.setItem("guias_page_settings", JSON.stringify(settings));
+        buildPlanilhasList();
+      }
+
+      function removeSpreadsheet(index) {
+        const removed = settings.spreadsheets.splice(index, 1)[0];
+        addTransparencyEntry(`Planilha ${removed.title} foi removida.`);
+        localStorage.setItem("guias_page_settings", JSON.stringify(settings));
+        buildPlanilhasList();
+      }
+
+      function fillAdminForm() {
+        document.getElementById("input-site-name").value = settings.pageName;
+        document.getElementById("input-banner-title").value =
+          settings.bannerTitle;
+        document.getElementById("input-banner-subtitle").value =
+          settings.bannerSubtitle;
+        document.getElementById("input-banner-icon").value =
+          settings.bannerIcon;
+        document.getElementById("input-banner-image").value =
+          settings.bannerImageUrl;
+        document.getElementById("input-primary-color").value =
+          settings.primaryColor;
+        document.getElementById("input-background-color").value =
+          settings.backgroundColor;
+        document.getElementById("input-card-color").value =
+          settings.cardColor;
+        document.getElementById("input-sidebar-color").value =
+          settings.sidebarColor;
+        document.getElementById("input-text-color").value =
+          settings.textColor;
+        document.getElementById("input-font-size").value =
+          settings.rootFontSize;
+        document.getElementById("input-sidebar-width").value =
+          settings.sidebarWidth;
+        document.getElementById("input-nav-size").value = settings.navFontSize;
+        document.getElementById("input-publication-title").value =
+          settings.publicationTitle;
+        document.getElementById("input-publication-text").value =
+          settings.publicationText;
+        document.getElementById("input-feedback-template").value =
+          settings.feedbackTemplate;
+        renderRoleOrderControls();
+        renderPermissionControls();
+      }
+
+      function toggleProfilePanel() {
+        document.getElementById("profile-panel").classList.toggle("active");
+      }
+
+      function updateProfileStatus() {
+        const statusElement = document.getElementById("user-status");
+        const isOnline = settings.profileName && settings.profileName.trim() !== "";
+        settings.profileOnline = isOnline ? "online" : "offline";
+        statusElement.className = `status-pill ${settings.profileOnline}`;
+        statusElement.innerHTML = `<i class="fa-solid fa-circle"></i> ${
+          isOnline ? "Online" : "Offline"
+        }`;
+      }
+
+      function saveProfile() {
+        const nameInput = document.getElementById("profile-name-input");
+        const roleInput = document.getElementById("profile-role-input");
+        settings.profileName = nameInput.value.trim() || defaultSettings.profileName;
+        settings.role = roleInput.value;
+        settings.loggedIn = settings.profileName !== "";
+        localStorage.setItem("guias_page_settings", JSON.stringify(settings));
+        document.getElementById("user-name").textContent = settings.profileName;
+        document.getElementById("user-role-label").textContent = settings.role;
+        updateProfileStatus();
+        document.getElementById("profile-panel").classList.remove("active");
+        updateRoleView(settings.role);
+      }
+
+      window.addEventListener("click", (event) => {
+        const panel = document.getElementById("profile-panel");
+        const profile = document.querySelector(".user-profile");
+        if (!panel.contains(event.target) && !profile.contains(event.target)) {
+          panel.classList.remove("active");
+        }
+      });
+
+      function renderPermissionControls() {
+        const container = document.getElementById("role-permission-controls");
+        container.innerHTML = "";
+        sections.forEach((section) => {
+          const fieldset = document.createElement("fieldset");
+          fieldset.innerHTML = `<legend>${section.label}</legend>`;
+          const wrapper = document.createElement("div");
+          wrapper.className = "checkbox-grid";
+          availableRoles.forEach((role) => {
+            const checkbox = document.createElement("label");
+            checkbox.style.display = "flex";
+            checkbox.style.alignItems = "center";
+            checkbox.style.gap = "8px";
+            checkbox.innerHTML = `
+                        <input type="checkbox" data-role-permission="${role}|${section.id}" />
+                        <span>${role}</span>`;
+            const input = checkbox.querySelector("input");
+            input.checked = (settings.rolePermissions[role] || []).includes(
+              section.id,
+            );
+            input.addEventListener("change", () => {
+              updateRolePermission(role, section.id, input.checked);
+            });
+            wrapper.appendChild(checkbox);
+          });
+          fieldset.appendChild(wrapper);
+          container.appendChild(fieldset);
+        });
+      }
+
+      function toggleRegimentoEdition() {
+        const canEdit =
+          settings.role === "Líder" || settings.role === "Vice-Líder";
+        if (!canEdit) return;
+        editMode = !editMode;
+        document
+          .querySelectorAll("#view-regimento [contenteditable]")
+          .forEach((el) => (el.contentEditable = editMode));
+        document.getElementById("btn-editar-regimento").textContent = editMode
+          ? "Salvar edição"
+          : "Editar conteúdo";
+        if (!editMode) {
+          alert("Conteúdo salvo localmente na página.");
+        }
+      }
+
+      document.getElementById("help-request").addEventListener("click", () => {
+        if (settings.role === "Membro") {
+          alert("Solicitação enviada para a liderança.");
+        } else {
+          alert("Abra seu canal de atendimento interno aqui.");
+        }
+      });
+
+      window.onload = function () {
+        loadSettings();
+        renderNavMenus();
+        buildDocumentList();
+        buildPlanilhasList();
+        fillAdminForm();
+        updateRoleView(settings.role);
+        navigateTo("inicio", true);
+      };
+    </script>
+  </body>
+</html>
